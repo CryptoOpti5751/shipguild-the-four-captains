@@ -2,7 +2,7 @@
   <img src="public/brand/shipguild-wordmark-color.svg" width="310" alt="ShipGuild">
 </p>
 
-# ShipGuild: The Four Captains
+# ShipGuild World: The Four Captains
 
 **Four captains. One ocean. Your legend.**
 
@@ -92,7 +92,7 @@ The manual Pages workflow builds and checks the game before deploying only `dist
 
 ## Credits
 
-Created by **CryptoOpti5751** for the ShipGuild world development challenge. Built with Phaser, JavaScript and Vite. This repository includes the JavaScript source and the assets used by the game.
+Created by **CryptoOpti5751** for the [GPT-6.3 Astra Worlds Challenge] (https://gpt-6-3-astra-worlds.openai.chatgpt.site/guidelines). Built with Phaser, JavaScript and Vite. This repository includes the JavaScript source and the assets used by the game.
 
 ShipGuild branding and captain artwork belong to their respective rights holders. [ShipGuild brand assets](https://github.com/TheVictorMunoz/ShipGuildAssets). This release grants no separate licence to reuse the artwork or audio.
 
