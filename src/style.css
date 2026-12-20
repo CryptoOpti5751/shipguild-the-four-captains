@@ -1,0 +1,61 @@
+@font-face{font-family:Michroma;src:url('/brand/Michroma-Regular.ttf')}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;background:#031325;color:#eaf7e2;font:16px system-ui;overflow:hidden;touch-action:none}
+#stage{position:absolute;inset:0}
+canvas{display:block}
+header,nav,#chart,#stick,#hail,output{position:fixed}
+header,nav{display:flex;gap:10px;align-items:center;top:max(14px,env(safe-area-inset-top))}
+header{left:14px;text-shadow:0 2px 4px black;pointer-events:none}
+header img{width:52px}
+nav{right:14px}
+b,small,button,h1,output{font:12px Michroma,sans-serif;letter-spacing:.06em}
+small{display:block;color:var(--accent,#c8ee10);font-size:10px;margin-top:5px;text-transform:uppercase}
+button{min-height:46px;min-width:46px;cursor:pointer;background:#041420ed;color:inherit;border:1px solid #9ddae675;border-radius:10px;padding:10px 14px}
+button:hover,button:focus-visible{border-color:#eaf7e2}
+#chart{width:clamp(104px,21vmin,164px);bottom:16px;right:16px;pointer-events:none}
+#stick{left:22px;bottom:22px;width:108px;height:108px;border-radius:50%;border:1px solid #b7faff6b;background:#04142166;display:grid;place-items:center;box-shadow:inset 0 0 24px #63ecff22}
+#stick i{border-radius:50%;width:44px;height:44px;background:#9aeaff55;border:2px solid #dbffffaa}
+#hail{bottom:30px;left:50%;transform:translateX(-50%);border-color:var(--accent);color:var(--accent);white-space:nowrap}
+output{top:16%;left:50%;transform:translateX(-50%);background:#03131cf2;padding:10px 20px;border-bottom:2px solid var(--accent);text-align:center;pointer-events:none}
+output:empty{display:none}
+dialog{width:min(420px,92vw);max-height:94dvh;background:linear-gradient(155deg,#102b38,#050e17);border:1px solid var(--accent);border-radius:18px;color:inherit;padding:26px;box-shadow:0 20px 80px #0009}
+dialog::backdrop{background:#01091085}
+h1{font-size:clamp(18px,4vw,24px)}
+p{line-height:1.55;white-space:pre-line}
+#actions{display:flex;gap:8px;flex-wrap:wrap}
+#actions button:first-child{background:var(--accent);color:#050705}
+#badge img{max-width:160px;max-height:90px}
+#badge{font:32px Michroma;color:var(--accent)}
+@media(max-width:600px){header img{display:none}b,button{font-size:10px}nav{gap:4px}button{padding:8px}#hail{bottom:148px}#stick{left:12px}#chart{right:10px}}
+@media(max-height:490px){dialog{padding:12px 18px}p,h1{margin:7px 0}#badge{display:none}#stick{bottom:10px;width:90px;height:90px}}
+#badge img.portrait{display:block;max-height:min(22dvh,158px);max-width:100%;margin:0 auto 16px;border-radius:8px}
+@media(max-height:490px){
+  #badge:has(.portrait){display:block;float:right;margin-left:10px}
+  #badge img.portrait{max-height:80px}
+}
+@media(max-width:600px){
+  header img{display:block;width:35px}
+  header{gap:6px;left:8px}
+  header small{font-size:8px}
+  nav{right:8px}
+}
+@media(max-width:355px){header img{display:none}}
+
+/* Keep the vessel clear of the prompt and controls accessible after rotation. */
+dialog{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+@media(max-height:650px){
+ dialog.navigation{padding:14px}
+ dialog.navigation p{font-size:14px;line-height:1.3;margin:8px 0}
+ dialog.navigation button{font-size:10px;padding:8px}
+}
+@media(max-width:600px) and (max-height:650px){
+ #hail{bottom:134px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #hail{bottom:max(7px,env(safe-area-inset-bottom))}
+ dialog.navigation{width:min(94vw,720px);padding:12px 16px}
+ dialog.navigation p{white-space:normal}
+ dialog.navigation h1{font-size:16px}
+ #voyage .links button{padding-block:4px}
+}
+

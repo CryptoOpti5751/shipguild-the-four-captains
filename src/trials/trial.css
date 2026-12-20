@@ -1,0 +1,94 @@
+body.playing>:is(header,nav,#chart,#stick,#hail,output){display:none}
+#trial:not([hidden]){
+ position:fixed;inset:0;margin:auto;max-width:940px;pointer-events:none;
+ display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:8px;
+ padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))
+}
+.trial-head,.meters,#pads,#choices{display:flex;align-items:center;gap:10px}
+.trial-head strong,article h2,time{font:clamp(14px,2.6vmin,25px) Michroma}
+.trial-head .face{width:56px;border-radius:50%;border:2px solid var(--accent)}
+.trial-head small{margin:0 0 5px;font-size:9px}
+#exit{margin-left:auto}
+.meters,#pads{width:min(100%,720px);margin:auto;justify-content:space-between}
+.meters{font-weight:600;color:#b9d3e2;font-size:14px}
+.meters b,time{color:var(--accent);font-size:18px}
+#cue{text-align:center;font-weight:650;font-size:clamp(14px,2vmin,19px);text-shadow:0 2px 4px black;min-height:1.5em}
+#cue.bad{color:#ffa690}
+#trial button,#curtain{pointer-events:auto}
+#pads button{flex:1;padding:8px 3px;min-height:58px;border:1px solid var(--accent);background:#071a2aed;box-shadow:inset 0 -3px var(--accent)}
+#pads button:active{background:var(--accent);color:#040917}
+kbd{margin-right:10px;color:var(--accent);font:bold 16px system-ui}
+#curtain:not([hidden]){display:flex;position:fixed;inset:0;background:#010919ad;overflow:auto;padding:14px;touch-action:pan-y}
+article{margin:auto;width:min(450px,100%);padding:26px;text-align:center;background:linear-gradient(154deg,#102c41fa,#030d18);box-shadow:0 24px 70px #0009;border:1px solid var(--accent);border-radius:24px}
+article .face{width:clamp(80px,19dvh,154px);border-radius:15px}
+article h2{font-size:clamp(19px,4vw,26px);margin:12px 0}
+article small{margin-top:12px}
+article q{color:var(--accent);font-size:17px}
+article p{margin:15px auto;line-height:1.4}
+#reward{font-weight:700;color:var(--accent);padding:12px 0;border-block:1px solid #ffffff24}
+#choices{justify-content:center;margin-top:16px}
+#go{background:var(--accent);color:#00131a}
+#collection{padding:9px}
+#medals{display:grid;gap:12px;margin:12px 0}
+#medals section{display:flex;align-items:center;gap:13px}
+#medals span{font-size:14px}
+@media(max-width:650px){
+ #collection{position:fixed;right:14px;top:70px}
+ #trial:not([hidden]){gap:5px;padding-inline:7px}
+ #pads{gap:5px}kbd{display:block;margin:0 0 4px}
+ #pads button{letter-spacing:0;font-size:10px}
+ .trial-head .face{width:44px}
+ .trial-head small{font-size:8px;letter-spacing:0}
+ .meters b,time{font-size:16px}
+ article{padding:18px 13px}
+ #choices{gap:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #trial:not([hidden]){grid-template-columns:26% 1fr 22%;grid-template-rows:1fr auto 1fr;gap:4px;padding:6px}
+ .trial-head,.meters,#pads{flex-direction:column;gap:5px;text-align:center}
+ .trial-head{grid-area:1/1}.trial-head .face{width:38px}
+ #exit{margin:auto;min-height:36px}
+ .meters{grid-area:2/1}
+ #field{grid-area:1/2/4/3}
+ #pads{grid-area:1/3/4/4}
+ #pads button{width:100%;min-height:44px}
+ #cue{grid-area:3/1;align-self:center}
+ article{width:min(610px,98%);padding:10px}
+ article .face{float:left;margin:12px}
+ article p,article h2,#choices{margin:6px auto}
+ #reward{padding:6px}
+}
+#trial button:focus-visible{outline:2px solid white;outline-offset:2px}
+#trial button:active kbd{color:inherit}
+@media(max-width:500px) and (min-height:670px){
+  #trial:not([hidden]){padding-top:5dvh;padding-bottom:7dvh;gap:14px}
+  #pads button{min-height:68px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #pads button{flex:none}
+ #trial:not([hidden]){overflow:hidden}
+}
+
+.emblem{display:block;object-fit:contain;flex:none;aspect-ratio:1}
+.emblem.locked{filter:grayscale(1);opacity:.42}
+.emblem.earned{filter:drop-shadow(0 0 7px #a4deff4a)}
+.trophies{display:flex;justify-content:center;gap:10px;margin-bottom:4px}
+.trophies .emblem{width:clamp(54px,10dvh,86px);height:auto}
+.unlock{font-size:15px;margin-top:4px;color:#ffdc85}
+#medals{gap:7px}
+#medals section{line-height:1.35}
+#medals .emblem{width:56px;height:56px}
+dialog:has(#medals){width:min(470px,94vw);padding:18px;touch-action:pan-y}
+dialog:has(#medals) p{font-size:14px;line-height:1.3}
+article:has(.trophies) .face{width:clamp(74px,13dvh,116px)}
+@media(prefers-reduced-motion:no-preference){
+  .celebrate{animation:earn 1.15s ease-out both}
+  .celebrate+.celebrate{animation-delay:.22s}
+}
+@keyframes earn{
+  0%{transform:scale(.32) rotate(-18deg);opacity:.2}
+  40%{transform:scale(1.18) rotate(6deg);filter:drop-shadow(0 0 18px #ffdc84) brightness(1.6)}
+  75%{transform:scale(.96)}
+  100%{transform:scale(1)}
+}
+

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShipGuild • The Four Captains</title>
+<link rel="icon" href="./brand/shipguild-favicon-small.svg">
+<link rel="stylesheet" href="./src/style.css">
+<link rel="stylesheet" href="./src/title.css">
+</head>
+<body class="title-mode">
+<div id="splash">
+  <img class="mist" src="./shipguild-title.webp" alt="">
+  <div id="poster" aria-hidden="true">
+    <div class="key-art">
+      <img class="panorama" src="./shipguild-title.webp" fetchpriority="high" alt="">
+      <div class="sky"></div>
+      <div class="sail-seal"></div>
+      <div class="tower-seal"></div>
+    </div>
+  </div>
+  <h1 id="identity">
+    <span class="brand-name"><img src="./brand/shipguild-wordmark-color.svg" alt="ShipGuild"><sup>™</sup></span>
+    <span class="subtitle">The Four Captains</span>
+  </h1>
+  <div id="voyage">
+    <div class="motto">Four captains. One ocean. <em>Your legend.</em></div>
+    <div class="commands">
+      <button id="continue" hidden>Continue Voyage</button>
+      <button id="begin">Begin Your Voyage</button>
+    </div>
+    <div class="links"><button id="help">How to Play</button><img width="32" height="32" src="./brand/shipguild-emblem-color.svg" alt="ShipGuild"><button id="settings">Settings</button></div>
+    <div id="loading" role="status"></div>
+  </div>
+</div>
+<div id="stage"></div>
+<header><img src="./brand/shipguild-emblem-color.svg" alt="ShipGuild"><div><b id="location"></b><small id="log"></small></div></header>
+<div id="trial" hidden></div>
+<nav><button id="collection">Trials</button><button id="home" aria-label="Return to harbour">Harbour</button><button id="pause" aria-label="Pause">Ⅱ</button></nav>
+<canvas id="chart" width="300" height="300" aria-label="Chart: Bosun north, Drift south, Keel west, Sounder east"></canvas>
+<div id="stick"><i></i></div>
+<button id="hail" hidden></button>
+<output aria-live="polite"></output>
+<dialog><div id="badge"></div><small></small><h1></h1><p></p><div id="actions"></div></dialog>
+<dialog id="options" aria-labelledby="optionTitle">
+  <img src="./brand/shipguild-emblem-color.svg" alt="ShipGuild">
+  <h2 id="optionTitle">Settings</h2>
+  <div id="guide" hidden>
+    <p><b>Pilot The Guildrunner</b><br>Steer with WASD, arrows or the stick. Tap open water to sail. Steer around docks and approach each station from the south.</p>
+    <p><b>Find the captains</b><br>North · Bosun Bay<br>West · Keel’s Ship<br>East · Sounder’s Deep<br>South · Driftwood Beach</p>
+    <p>Press E or tap Hail to start a trial. Score above zero to complete. Master all four to earn Guild Legend. Open Trials at sea to see your records.</p>
+    <p>H returns to harbour. Esc pauses. M toggles sound. Begin starts at harbour and keeps your achievements. Continue resumes your last position.</p>
+  </div>
+  <div id="mixer"><label>Mute all · M<input id="mute" type="checkbox"></label></div>
+  <button id="done">Done</button>
+</dialog>
+<script type="module" src="./src/main.js"></script>
+</body></html>
+
