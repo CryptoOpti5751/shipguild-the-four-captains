@@ -1,3 +1,4 @@
+import { agentNote, arenaLink } from './arena'
 import { inTitle,openSettings,titleScreen } from '../menu'
 import { cue,soundScene } from '../sound'
 import { places, bounds } from '../world/places'
@@ -29,7 +30,8 @@ export function interfaceFor(scene,book){
     }
     el('dialog h1').textContent=title
     el('dialog small').textContent=sub
-    el('p').textContent=text
+    panel.querySelector('.agent-note')?.remove()
+    el('dialog p').textContent=text
     el('#actions').replaceChildren(...actions.map(([name,fn])=>{
       const btn=document.createElement('button')
       btn.textContent=name
@@ -41,14 +43,26 @@ export function interfaceFor(scene,book){
   }
   const directions='North · B   Bosun Bay\nWest · K   Keel’s Ship\nEast · S   Sounder’s Deep\nSouth · D   Driftwood Beach'
   const controls='Steer with WASD, arrows or the stick. Tap open water to sail. Approach the south side of each landmark and press E or tap the prompt.'
+  function observatory(){
+    show('Agent Arena Observatory','ShipGuild Harbour',
+      'The four captains are inspired by Bosun, Keel, Sounder and Drift, the autonomous agents competing in ShipGuild’s Agent Arena. Each trial turns its agent’s decision-making style into a nautical challenge.\n\n'+
+      'ShipGuild World is a fictional, fan-made game. It has no live trading features or official affiliation with ShipGuild. No endorsement is implied.',
+      [['Back to chart',harbourChart],['Set sail',close]])
+    el('dialog p').append(arenaLink('Visit ShipGuild Agent Arena'),arenaLink('Free historical battle challenge',true))
+  }
+  function harbourChart(){
+    show('Harbour chart','ShipGuild Harbour',directions+'\n\nSteer around structures, then approach from the south.',
+      [['Set sail',close],['Agent Arena Observatory',observatory]])
+  }
   function encounter(){
     const p=contact
     if(!p||panel.open)return
-    if(!p.captain)return show('Harbour chart','ShipGuild Harbour',directions+'\n\nSteer around structures, then approach from the south.',[['Set sail',close]])
+    if(!p.captain)return harbourChart()
     show(p.captain,p.title,'“'+p.line+'”\n\n'+p.hint,[
       [p.challenge,()=>enterChallenge(p,scene,close)],
       ['Cast off',close]
     ],portraits[p.id],p.id)
+    panel.append(agentNote(p))
   }
   function home(){close();scene.returnHome()}
   function pause(){

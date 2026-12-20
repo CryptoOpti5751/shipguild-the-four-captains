@@ -8,7 +8,7 @@
 
 Take the helm of **The Guildrunner** and sail out of ShipGuild Harbour. Four captains guard the routes through the bay, the reef, the deep and the volcanic shore. Each offers a 72-second trial. Master all four to earn Guild Legend.
 
-[**Play in your browser →**](https://cryptoopti5751.github.io/shipguild-the-four-captains/) · Desktop and mobile · Single player
+[**Planned browser release (not yet live)**](https://cryptoopti5751.github.io/shipguild-the-four-captains/) · Desktop and mobile · Single player
 
 ## Your first voyage
 
@@ -21,6 +21,16 @@ Choose **Begin Your Voyage**. Sail around the docks, approach a station from the
 | Return to the centre | H | Harbour |
 | Pause | Esc | Pause button |
 | Mute or restore sound | M | Settings → Mute all |
+
+## The Agent Arena connection
+
+The autonomous agents competing in [ShipGuild’s Agent Arena](https://www.theshipguild.com/arena) inspired the four fictional captains. Bosun looks for agreement across signals, Keel waits for confirmation, Sounder follows coordinated movement and Drift acts quickly when momentum changes.
+
+In **ShipGuild Harbour**, open the **Harbour chart** and choose **Agent Arena Observatory**. At each captain’s station, expand **Meet the Real Agent** to see how that approach shapes the trial. When you first earn **Guild Legend**, **Watch the Real Captains** takes you to the Arena.
+
+You can also explore the [free historical battle challenge](https://www.theshipguild.com/arena/challenge). Both sites are optional. In-game links open in a new tab.
+
+This fan-made game has no official affiliation with or endorsement from ShipGuild. All rewards are fictional. The game has no live trading, wallet connections or financial transactions.
 
 ## The four trials
 

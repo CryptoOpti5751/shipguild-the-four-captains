@@ -1,3 +1,4 @@
+import { arenaLink } from '../ui/arena'
 import { cue,reward as playReward,soundScene } from '../sound'
 import { openSettings } from '../menu'
 import { loadKit,icon } from './sprites'
@@ -192,6 +193,7 @@ export class Trial extends Phaser.Scene{
     notice.className='unlock'
     notice.textContent='Unlocked · '+state.fresh.map(title).join(' + ')
     reward.append(notice)
+    if(state.fresh.includes('G'))reward.append(arenaLink('Watch the Real Captains'))
   }
  }
  update(time,ms){

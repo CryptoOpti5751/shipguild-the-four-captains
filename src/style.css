@@ -59,3 +59,12 @@ dialog{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
  #voyage .links button{padding-block:4px}
 }
 
+.arena-link,.agent-note summary{
+  display:flex;align-items:center;min-height:44px;cursor:pointer;
+  color:var(--accent,#c8ee10);font:600 15px system-ui;text-decoration:underline;text-underline-offset:3px
+}
+.arena-link{justify-content:center;margin-top:8px}
+.agent-note{margin-top:10px;line-height:1.45;font-size:15px}
+.agent-note summary::before{content:'+';margin-right:8px}
+.agent-note[open] summary::before{content:'−'}
+.agent-note summary{list-style:none}
