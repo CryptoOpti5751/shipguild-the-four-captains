@@ -46,7 +46,7 @@ export function interfaceFor(scene,book){
   function observatory(){
     show('Agent Arena Observatory','ShipGuild Harbour',
       'The four captains are inspired by Bosun, Keel, Sounder and Drift, the autonomous agents competing in ShipGuild’s Agent Arena. Each trial turns its agent’s decision-making style into a nautical challenge.\n\n'+
-      'ShipGuild World is a fictional, fan-made game. It has no live trading features or official affiliation with ShipGuild. No endorsement is implied.',
+      'ShipGuild: The Four Captains is a fictional, fan-made game. It has no live trading features or official affiliation with ShipGuild. No endorsement is implied.',
       [['Back to chart',harbourChart],['Set sail',close]])
     el('dialog p').append(arenaLink('Visit ShipGuild Agent Arena'),arenaLink('Free historical battle challenge',true))
   }
