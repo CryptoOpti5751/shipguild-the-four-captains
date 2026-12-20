@@ -8,7 +8,7 @@
 
 Take the helm of **The Guildrunner** and sail out of ShipGuild Harbour. Four captains guard the routes through the bay, the reef, the deep and the volcanic shore. Each offers a 72-second trial. Master all four to earn Guild Legend.
 
-[**Planned browser release (not yet live)**](https://cryptoopti5751.github.io/shipguild-the-four-captains/) · Desktop and mobile · Single player
+[**Play in your browser →**](https://cryptoopti5751.github.io/shipguild-the-four-captains/) · Desktop and mobile · Single player
 
 ## Your first voyage
 
