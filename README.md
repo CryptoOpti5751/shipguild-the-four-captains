@@ -2,7 +2,7 @@
   <img src="public/brand/shipguild-wordmark-color.svg" width="310" alt="ShipGuild">
 </p>
 
-# ShipGuild World: The Four Captains
+# ShipGuild: The Four Captains
 
 **Four captains. One ocean. Your legend.**
 
